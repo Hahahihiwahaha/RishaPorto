@@ -121,6 +121,16 @@ body {
   outline-offset: 3px;
 }
 
+/* Keep browser autofill dark inside cosmic inputs */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: #f4f6ff;
+  -webkit-box-shadow: 0 0 0px 1000px #040720 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 /* Custom sleek scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
