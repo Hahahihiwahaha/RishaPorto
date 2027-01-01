@@ -1,26 +1,213 @@
 @import "tailwindcss";
+@source "./";
+@source "../components";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-void: #030617;
+  --bg-space: #050a4a;
+  --bg-deep: #020634;
+  --accent-blue: #4975fe;
+  --accent-violet: #5e55f0;
+  --accent-periwinkle: #8fa7ff;
+  --accent-orchid: #eb9eff;
+  --accent-mint: #9cfce8;
+  --text-primary: #f4f6ff;
+  --text-muted: #a6b2d8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-void);
+  --color-foreground: var(--text-primary);
+  --font-display: var(--font-unbounded);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(circle at 18% 12%, rgba(73, 117, 254, 0.14), transparent 40%),
+    radial-gradient(circle at 82% 24%, rgba(235, 158, 255, 0.1), transparent 42%),
+    radial-gradient(circle at 50% 85%, rgba(94, 85, 240, 0.12), transparent 50%),
+    var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Subtle cosmic coordinate grid */
+.cosmic-grid {
+  background-image: linear-gradient(to right, rgba(143, 167, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(143, 167, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Iridescent primary pill button (inspired by uploaded glowy pill reference) */
+.pill-glow-primary {
+  background: linear-gradient(
+    120deg,
+    #8fa7ff 0%,
+    #e6f0ff 38%,
+    #9cfce8 70%,
+    #eb9eff 100%
+  );
+  color: #04071e;
+  box-shadow: 0 0 24px rgba(143, 167, 255, 0.45),
+    0 8px 28px rgba(73, 117, 254, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.pill-glow-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 34px rgba(235, 158, 255, 0.55),
+    0 12px 34px rgba(73, 117, 254, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 1);
+  filter: brightness(1.04);
+}
+
+/* Dark glass pill with iridescent rim */
+.pill-glow-dark {
+  position: relative;
+  background: rgba(8, 12, 42, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(143, 167, 255, 0.28);
+  color: #f4f6ff;
+  box-shadow: 0 0 20px rgba(73, 117, 254, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pill-glow-dark:hover {
+  transform: translateY(-2px);
+  border-color: rgba(235, 158, 255, 0.55);
+  box-shadow: 0 0 28px rgba(94, 85, 240, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Frosted space glass card (GPU-friendly high-opacity gradient without heavy per-card backdrop-filter lag) */
+.space-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(13, 19, 64, 0.9) 0%,
+    rgba(5, 9, 36, 0.95) 100%
+  );
+  border: 1px solid rgba(143, 167, 255, 0.17);
+  box-shadow: 0 18px 50px rgba(2, 4, 24, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.text-iridescent {
+  background: linear-gradient(95deg, #ffffff 0%, #8fa7ff 42%, #eb9eff 76%, #9cfce8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #9cfce8;
+  outline-offset: 3px;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #030617;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(143, 167, 255, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(235, 158, 255, 0.5);
+}
+
+/* ==========================================================================
+   Ultra-lightweight GPU-composited Cosmic Ambience (transform & opacity only)
+   ========================================================================== */
+.cosmic-layer {
+  contain: strict;
+}
+
+/* Background shooting stars: rotated -32deg so local -X points lower-left */
+.shooting-star {
+  position: absolute;
+  height: 1.5px;
+  border-radius: 9999px;
+  opacity: 0;
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    #fffdf5 0%,
+    var(--star-tint, #eb9eff) 32%,
+    rgba(143, 167, 255, 0.25) 68%,
+    transparent 100%
+  );
+  will-change: transform, opacity;
+  animation-name: shooting-star-streak;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation-iteration-count: infinite;
+}
+
+/* Upright 4-point cross-flare sparkle at the leading tip of prominent meteors */
+.shooting-star--flare::before,
+.shooting-star--flare::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 50%;
+  width: 9px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, #fffdf5 50%, transparent);
+}
+
+.shooting-star--flare::before {
+  transform: translateY(-50%) rotate(32deg);
+}
+
+.shooting-star--flare::after {
+  transform: translateY(-50%) rotate(122deg);
+}
+
+@keyframes shooting-star-streak {
+  0% {
+    opacity: 0;
+    transform: rotate(-32deg) translate3d(0, 0, 0);
+  }
+  3% {
+    opacity: 0.92;
+  }
+  17% {
+    opacity: 0.78;
+    transform: rotate(-32deg) translate3d(-580px, 0, 0);
+  }
+  25% {
+    opacity: 0;
+    transform: rotate(-32deg) translate3d(-940px, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-32deg) translate3d(-940px, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-layer {
+    display: none;
+  }
 }
